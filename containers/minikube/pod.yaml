@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostname-server
+spec:
+  containers:
+    - name: hostname-container
+      image: kirbytronic/hostname-server:v1.0
+      ports:
+        - containerPort: 8000

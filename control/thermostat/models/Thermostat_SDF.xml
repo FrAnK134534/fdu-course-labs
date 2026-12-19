@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN" "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
+<entity name="Thermostat_SDF" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="11.0.1" />
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[920, 560]" />
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{460.0, 280.0}" />
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0" />
+    <property name="heatOnThreshold" class="ptolemy.data.expr.Parameter" value="18.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 35]" />
+    </property>
+    <property name="heatOffThreshold" class="ptolemy.data.expr.Parameter" value="22.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 59]" />
+    </property>
+    <property name="heatingRate" class="ptolemy.data.expr.Parameter" value="0.1">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 83]" />
+    </property>
+    <property name="coolingRate" class="ptolemy.data.expr.Parameter" value="-0.05">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 107]" />
+    </property>
+    <property name="initialTemp" class="ptolemy.data.expr.Parameter" value="15.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 131]" />
+    </property>
+    <property name="duration" class="ptolemy.data.expr.Parameter" value="1000.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[550, 35]" />
+    </property>
+    <property name="stepSize" class="ptolemy.data.expr.Parameter" value="1.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[550, 59]" />
+    </property>
+    <property name="noiseStandardDeviation" class="ptolemy.data.expr.Parameter" value="0.0">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[550, 83]" />
+    </property>
+    <property name="randomSeed" class="ptolemy.data.expr.Parameter" value="20261017">
+        <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[550, 107]" />
+    </property>
+    <property name="SDFDirector" class="ptolemy.domains.sdf.kernel.SDFDirector">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[80, 45]" />
+        <property name="iterations" class="ptolemy.data.expr.Parameter" value="roundToInt(duration / stepSize) + 1" />
+        <property name="period" class="ptolemy.data.expr.Parameter" value="stepSize" />
+    </property>
+    <entity name="TemperatureModel" class="ptolemy.actor.TypedCompositeActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[220, 215]" />
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[700, 390]" />
+        <port name="heat" class="ptolemy.actor.TypedIOPort">
+            <property name="input" />
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[40, 160]" />
+        </port>
+        <port name="temperature" class="ptolemy.actor.TypedIOPort">
+            <property name="output" />
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[620, 160]" />
+        </port>
+        <entity name="Gaussian" class="ptolemy.actor.lib.Gaussian">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[200, 275]" />
+            <property name="standardDeviation" class="ptolemy.actor.parameters.PortParameter" value="noiseStandardDeviation * sqrt(stepSize)" />
+            <property name="seed" class="ptolemy.data.expr.Parameter" value="randomSeed" />
+            <property name="resetOnEachRun" class="ptolemy.data.expr.Parameter" value="true" />
+        </entity>
+        <entity name="RateToIncrement" class="ptolemy.actor.lib.Scale">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[180, 160]" />
+            <property name="factor" class="ptolemy.data.expr.Parameter" value="stepSize" />
+        </entity>
+        <entity name="Accumulator" class="ptolemy.actor.lib.Accumulator">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[340, 160]" />
+            <property name="init" class="ptolemy.data.expr.Parameter" value="initialTemp" />
+        </entity>
+        <entity name="SampleDelay" class="ptolemy.domains.sdf.lib.SampleDelay">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[480, 160]" />
+            <property name="initialOutputs" class="ptolemy.data.expr.Parameter" value="{initialTemp}" />
+        </entity>
+        <relation name="rate" class="ptolemy.actor.TypedIORelation" />
+        <link port="heat" relation="rate" />
+        <link port="RateToIncrement.input" relation="rate" />
+        <relation name="increment" class="ptolemy.actor.TypedIORelation" />
+        <link port="RateToIncrement.output" relation="increment" />
+        <link port="Accumulator.input" relation="increment" />
+        <relation name="noise" class="ptolemy.actor.TypedIORelation" />
+        <link port="Gaussian.output" relation="noise" />
+        <link port="Accumulator.input" relation="noise" />
+        <relation name="sum" class="ptolemy.actor.TypedIORelation" />
+        <link port="Accumulator.output" relation="sum" />
+        <link port="SampleDelay.input" relation="sum" />
+        <relation name="temp" class="ptolemy.actor.TypedIORelation" />
+        <link port="SampleDelay.output" relation="temp" />
+        <link port="temperature" relation="temp" />
+        <property name="PlantEquation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="T[k+1] = T[k] + heat[k] * stepSize + noise[k]&#10;SampleDelay supplies T[0] and breaks the feedback cycle.&#10;noise SD = noiseStandardDeviation * sqrt(stepSize)" />
+            <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[55, 25]" />
+        </property>
+    </entity>
+    <entity name="Thermostat" class="ptolemy.domains.modal.kernel.FSMActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[490, 295]" />
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[900, 540]" />
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{450.0, 270.0}" />
+        <port name="temperature" class="ptolemy.actor.TypedIOPort">
+            <property name="input" />
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[65, 250]" />
+        </port>
+        <port name="heat" class="ptolemy.actor.TypedIOPort">
+            <property name="output" />
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[800, 250]" />
+        </port>
+        <entity name="heating" class="ptolemy.domains.modal.kernel.State">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[360, 190]" />
+            <property name="isInitialState" class="ptolemy.data.expr.Parameter" value="true" />
+            <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+        </entity>
+        <entity name="cooling" class="ptolemy.domains.modal.kernel.State">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[360, 350]" />
+            <property name="isInitialState" class="ptolemy.data.expr.Parameter" value="false" />
+            <property name="_hideName" class="ptolemy.data.expr.SingletonParameter" value="true" />
+        </entity>
+        <relation name="turnOff" class="ptolemy.domains.modal.kernel.Transition">
+            <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="temperature &gt;= heatOffThreshold" />
+            <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="heat = coolingRate" />
+            <property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.55" />
+            <property name="gamma" class="ptolemy.data.expr.Parameter" value="1.57" />
+            <property name="reset" class="ptolemy.data.expr.Parameter" value="false" />
+        </relation>
+        <link port="heating.outgoingPort" relation="turnOff" />
+        <link port="cooling.incomingPort" relation="turnOff" />
+        <relation name="turnOn" class="ptolemy.domains.modal.kernel.Transition">
+            <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="temperature &lt;= heatOnThreshold" />
+            <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="heat = heatingRate" />
+            <property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.55" />
+            <property name="gamma" class="ptolemy.data.expr.Parameter" value="-1.57" />
+            <property name="reset" class="ptolemy.data.expr.Parameter" value="false" />
+        </relation>
+        <link port="cooling.outgoingPort" relation="turnOn" />
+        <link port="heating.incomingPort" relation="turnOn" />
+        <relation name="stayHeating" class="ptolemy.domains.modal.kernel.Transition">
+            <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="temperature &lt; heatOffThreshold" />
+            <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="heat = heatingRate" />
+            <property name="exitAngle" class="ptolemy.data.expr.Parameter" value="2.25" />
+            <property name="gamma" class="ptolemy.data.expr.Parameter" value="3.14" />
+            <property name="reset" class="ptolemy.data.expr.Parameter" value="false" />
+        </relation>
+        <link port="heating.outgoingPort" relation="stayHeating" />
+        <link port="heating.incomingPort" relation="stayHeating" />
+        <relation name="stayCooling" class="ptolemy.domains.modal.kernel.Transition">
+            <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="temperature &gt; heatOnThreshold" />
+            <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="heat = coolingRate" />
+            <property name="exitAngle" class="ptolemy.data.expr.Parameter" value="2.25" />
+            <property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0" />
+            <property name="reset" class="ptolemy.data.expr.Parameter" value="false" />
+        </relation>
+        <link port="cooling.outgoingPort" relation="stayCooling" />
+        <link port="cooling.incomingPort" relation="stayCooling" />
+        <property name="Explanation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Initial state: heating. Equality belongs to the switching transition.&#10;The four parameters are inherited from the top-level model.&#10;Self loops produce heat on every SDF firing." />
+            <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[70, 20]" />
+        </property>
+    </entity>
+    <entity name="Recorder" class="ptolemy.actor.lib.Recorder">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[750, 380]" />
+    </entity>
+    <entity name="TemperaturePlot" class="ptolemy.actor.lib.gui.SequencePlotter">
+        <property name="xUnit" class="ptolemy.data.expr.Parameter" value="stepSize" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[750, 215]" />
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[760, 310]" />
+        <configure>
+            <?plotml <plot><title>Temperature</title><xLabel>Time</xLabel><yLabel>Temperature (deg C)</yLabel></plot>?>
+        </configure>
+    </entity>
+    <entity name="HeatPlot" class="ptolemy.actor.lib.gui.SequencePlotter">
+        <property name="xUnit" class="ptolemy.data.expr.Parameter" value="stepSize" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[750, 295]" />
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[760, 310]" />
+        <configure>
+            <?plotml <plot><title>Heating / cooling rate</title><xLabel>Time</xLabel><yLabel>Rate (deg C / time unit)</yLabel></plot>?>
+        </configure>
+    </entity>
+    <relation name="temperature" class="ptolemy.actor.TypedIORelation">
+        <vertex name="junction" value="[490, 215]" />
+    </relation>
+    <link port="TemperatureModel.temperature" relation="temperature" />
+    <link port="Thermostat.temperature" relation="temperature" />
+    <link port="TemperaturePlot.input" relation="temperature" />
+    <link port="Recorder.input" relation="temperature" />
+    <relation name="heat" class="ptolemy.actor.TypedIORelation">
+        <vertex name="junction" value="[565, 295]" />
+    </relation>
+    <link port="TemperatureModel.heat" relation="heat" />
+    <link port="Thermostat.heat" relation="heat" />
+    <link port="HeatPlot.input" relation="heat" />
+    <link port="Recorder.input" relation="heat" />
+    <property name="Explanation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="LAB 1  |  Thermostat with hysteresis&#10;SDF closed loop based on Ptolemy II book, Figures 6.5-6.7.&#10;Double click parameters above to edit; open Thermostat to inspect the FSM.&#10;Recorder stores temperature (channel 0) and heat (channel 1).&#10;Time unit is a modeling convention; the reference does not specify seconds." />
+        <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[85, 420]" />
+    </property>
+</entity>

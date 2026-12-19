@@ -1,0 +1,427 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN" "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
+<entity name="AGV_PurePursuit" class="ptolemy.actor.TypedCompositeActor">
+  <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="11.0.1" />
+  <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1120,660]" />
+  <property name="SDFDirector" class="ptolemy.domains.sdf.kernel.SDFDirector">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[60,40]" />
+    <property name="iterations" class="ptolemy.data.expr.Parameter" value="roundToInt(duration/stepSize)+1" />
+    <property name="period" class="ptolemy.data.expr.Parameter" value="stepSize" />
+  </property>
+  <property name="stepSize" class="ptolemy.data.expr.Parameter" value="0.2">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[210,25]" />
+  </property>
+  <property name="speed" class="ptolemy.data.expr.Parameter" value="0.2">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[210,48]" />
+  </property>
+  <property name="turnAngle" class="ptolemy.data.expr.Parameter" value="0.04">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[210,71]" />
+  </property>
+  <property name="epsilon1" class="ptolemy.data.expr.Parameter" value="0.02">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[210,94]" />
+  </property>
+  <property name="epsilon2" class="ptolemy.data.expr.Parameter" value="0.08">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[460,25]" />
+  </property>
+  <property name="Dmin" class="ptolemy.data.expr.Parameter" value="0.2">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[460,48]" />
+  </property>
+  <property name="lookahead" class="ptolemy.data.expr.Parameter" value="0.8">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[460,71]" />
+  </property>
+  <property name="omegaMax" class="ptolemy.data.expr.Parameter" value="1.5">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[460,94]" />
+  </property>
+  <property name="duration" class="ptolemy.data.expr.Parameter" value="400.0">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[710,25]" />
+  </property>
+  <property name="initialX" class="ptolemy.data.expr.Parameter" value="10.6">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[710,48]" />
+  </property>
+  <property name="initialY" class="ptolemy.data.expr.Parameter" value="0.0">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[710,71]" />
+  </property>
+  <property name="initialTheta" class="ptolemy.data.expr.Parameter" value="PI/2.0">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[710,94]" />
+  </property>
+  <property name="outputFile" class="ptolemy.data.expr.StringParameter" value="result_pure_pursuit.csv" />
+  <property name="startEnabled" class="ptolemy.data.expr.Parameter" value="true" />
+  <property name="stopRequest" class="ptolemy.data.expr.Parameter" value="false" />
+  <property name="headingCompensation" class="ptolemy.data.expr.Parameter" value="true" />
+  <property name="pathPointCount" class="ptolemy.data.expr.Parameter" value="40">
+    <property name="_icon" class="ptolemy.vergil.icon.ValueIcon" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[930,45]" />
+  </property>
+  <property name="path20" class="ptolemy.data.expr.Parameter" value="{{10.000000000, 0.000000000},{9.510565163, 3.090169944},{8.090169944, 5.877852523},{5.877852523, 8.090169944},{3.090169944, 9.510565163},{0.000000000, 10.000000000},{-3.090169944, 9.510565163},{-5.877852523, 8.090169944},{-8.090169944, 5.877852523},{-9.510565163, 3.090169944},{-10.000000000, 0.000000000},{-9.510565163, -3.090169944},{-8.090169944, -5.877852523},{-5.877852523, -8.090169944},{-3.090169944, -9.510565163},{-0.000000000, -10.000000000},{3.090169944, -9.510565163},{5.877852523, -8.090169944},{8.090169944, -5.877852523},{9.510565163, -3.090169944}}" />
+  <property name="path40" class="ptolemy.data.expr.Parameter" value="{{10.000000000, 0.000000000},{9.876883406, 1.564344650},{9.510565163, 3.090169944},{8.910065242, 4.539904997},{8.090169944, 5.877852523},{7.071067812, 7.071067812},{5.877852523, 8.090169944},{4.539904997, 8.910065242},{3.090169944, 9.510565163},{1.564344650, 9.876883406},{0.000000000, 10.000000000},{-1.564344650, 9.876883406},{-3.090169944, 9.510565163},{-4.539904997, 8.910065242},{-5.877852523, 8.090169944},{-7.071067812, 7.071067812},{-8.090169944, 5.877852523},{-8.910065242, 4.539904997},{-9.510565163, 3.090169944},{-9.876883406, 1.564344650},{-10.000000000, 0.000000000},{-9.876883406, -1.564344650},{-9.510565163, -3.090169944},{-8.910065242, -4.539904997},{-8.090169944, -5.877852523},{-7.071067812, -7.071067812},{-5.877852523, -8.090169944},{-4.539904997, -8.910065242},{-3.090169944, -9.510565163},{-1.564344650, -9.876883406},{-0.000000000, -10.000000000},{1.564344650, -9.876883406},{3.090169944, -9.510565163},{4.539904997, -8.910065242},{5.877852523, -8.090169944},{7.071067812, -7.071067812},{8.090169944, -5.877852523},{8.910065242, -4.539904997},{9.510565163, -3.090169944},{9.876883406, -1.564344650}}" />
+  <property name="path80" class="ptolemy.data.expr.Parameter" value="{{10.000000000, 0.000000000},{9.969173337, 0.784590957},{9.876883406, 1.564344650},{9.723699204, 2.334453639},{9.510565163, 3.090169944},{9.238795325, 3.826834324},{8.910065242, 4.539904997},{8.526401644, 5.224985647},{8.090169944, 5.877852523},{7.604059656, 6.494480483},{7.071067812, 7.071067812},{6.494480483, 7.604059656},{5.877852523, 8.090169944},{5.224985647, 8.526401644},{4.539904997, 8.910065242},{3.826834324, 9.238795325},{3.090169944, 9.510565163},{2.334453639, 9.723699204},{1.564344650, 9.876883406},{0.784590957, 9.969173337},{0.000000000, 10.000000000},{-0.784590957, 9.969173337},{-1.564344650, 9.876883406},{-2.334453639, 9.723699204},{-3.090169944, 9.510565163},{-3.826834324, 9.238795325},{-4.539904997, 8.910065242},{-5.224985647, 8.526401644},{-5.877852523, 8.090169944},{-6.494480483, 7.604059656},{-7.071067812, 7.071067812},{-7.604059656, 6.494480483},{-8.090169944, 5.877852523},{-8.526401644, 5.224985647},{-8.910065242, 4.539904997},{-9.238795325, 3.826834324},{-9.510565163, 3.090169944},{-9.723699204, 2.334453639},{-9.876883406, 1.564344650},{-9.969173337, 0.784590957},{-10.000000000, 0.000000000},{-9.969173337, -0.784590957},{-9.876883406, -1.564344650},{-9.723699204, -2.334453639},{-9.510565163, -3.090169944},{-9.238795325, -3.826834324},{-8.910065242, -4.539904997},{-8.526401644, -5.224985647},{-8.090169944, -5.877852523},{-7.604059656, -6.494480483},{-7.071067812, -7.071067812},{-6.494480483, -7.604059656},{-5.877852523, -8.090169944},{-5.224985647, -8.526401644},{-4.539904997, -8.910065242},{-3.826834324, -9.238795325},{-3.090169944, -9.510565163},{-2.334453639, -9.723699204},{-1.564344650, -9.876883406},{-0.784590957, -9.969173337},{-0.000000000, -10.000000000},{0.784590957, -9.969173337},{1.564344650, -9.876883406},{2.334453639, -9.723699204},{3.090169944, -9.510565163},{3.826834324, -9.238795325},{4.539904997, -8.910065242},{5.224985647, -8.526401644},{5.877852523, -8.090169944},{6.494480483, -7.604059656},{7.071067812, -7.071067812},{7.604059656, -6.494480483},{8.090169944, -5.877852523},{8.526401644, -5.224985647},{8.910065242, -4.539904997},{9.238795325, -3.826834324},{9.510565163, -3.090169944},{9.723699204, -2.334453639},{9.876883406, -1.564344650},{9.969173337, -0.784590957}}" />
+  <entity name="PathData" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[100,205]" />
+    <port name="path" class="ptolemy.actor.TypedIOPort">
+      <property name="output" />
+    </port>
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[760,360]" />
+    <entity name="EmbeddedPath" class="ptolemy.actor.lib.Const">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[280,150]" />
+      <property name="value" class="ptolemy.data.expr.Parameter" value="pathPointCount==20 ? path20 : (pathPointCount==80 ? path80 : path40)" />
+    </entity>
+    <relation name="path" class="ptolemy.actor.TypedIORelation" />
+    <link port="EmbeddedPath.output" relation="path" />
+    <link port="path" relation="path" />
+    <property name="ReadNotes" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+      <property name="text" class="ptolemy.kernel.util.StringAttribute" value="All coordinates are embedded in this XML. No input file is required.&#10;pathPointCount selects 20, 40 or 80 equally spaced circle points.&#10;Closed polyline, radius 10 m; no duplicated closing point." />
+      <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[60,25]" />
+    </property>
+  </entity>
+  <entity name="PoseDelay" class="ptolemy.domains.sdf.lib.SampleDelay">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[550,470]" />
+    <property name="initialOutputs" class="ptolemy.data.expr.Parameter" value="{{x=initialX,y=initialY,theta=initialTheta,index=0}}" />
+  </entity>
+  <entity name="Guidance" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[330,205]" />
+    <port name="path" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="pose" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="geometry" class="ptolemy.actor.TypedIOPort">
+      <property name="output" />
+    </port>
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1000,480]" />
+    <entity name="Segment" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[120,170]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=q.x,y=q.y,theta=q.theta,index=q.index,ax=p(q.index%p.length())(0),ay=p(q.index%p.length())(1),bx=p((q.index+1)%p.length())(0),by=p((q.index+1)%p.length())(1)}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="p" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+      <port name="q" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="Advance" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[320,170]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=s.x,y=s.y,theta=s.theta,index=s.index+((sqrt((s.x-s.bx)^2+(s.y-s.by)^2)&lt;=Dmin || (s.x-s.ax)*(s.bx-s.ax)+(s.y-s.ay)*(s.by-s.ay)&gt;=(s.bx-s.ax)^2+(s.by-s.ay)^2)?1:0)}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="s" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="SelectPoints" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[510,170]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=q.x,y=q.y,theta=q.theta,index=q.index,ax=p(q.index%p.length())(0),ay=p(q.index%p.length())(1),bx=p((q.index+1)%p.length())(0),by=p((q.index+1)%p.length())(1),n=p.length()}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="p" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+      <port name="q" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="Ahead" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[700,170]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=s.x,y=s.y,theta=s.theta,index=s.index,ax=s.ax,ay=s.ay,bx=s.bx,by=s.by,n=s.n,offset=max(0.0,min(1.0,((s.x-s.ax)*(s.bx-s.ax)+(s.y-s.ay)*(s.by-s.ay))/((s.bx-s.ax)^2+(s.by-s.ay)^2)))+lookahead/sqrt((s.bx-s.ax)^2+(s.by-s.ay)^2)}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="s" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="TargetPosition" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[700,300]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=s.x,y=s.y,theta=s.theta,index=s.index,ax=s.ax,ay=s.ay,bx=s.bx,by=s.by,n=s.n,tx=(1.0-(s.offset-floor(s.offset)))*p((s.index+roundToInt(floor(s.offset)))%s.n)(0)+(s.offset-floor(s.offset))*p((s.index+roundToInt(floor(s.offset))+1)%s.n)(0),ty=(1.0-(s.offset-floor(s.offset)))*p((s.index+roundToInt(floor(s.offset)))%s.n)(1)+(s.offset-floor(s.offset))*p((s.index+roundToInt(floor(s.offset))+1)%s.n)(1)}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="s" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+      <port name="p" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="Error" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[470,300]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=s.x,y=s.y,theta=s.theta,index=s.index,tx=s.tx,ty=s.ty,n=s.n,refx=s.ax,refy=s.ay,e=((s.bx-s.ax)*(s.y-s.ay)-(s.by-s.ay)*(s.x-s.ax))/sqrt((s.bx-s.ax)^2+(s.by-s.ay)^2),heading=atan2(s.by-s.ay,s.bx-s.ax),alpha=atan2(s.ty-s.y,s.tx-s.x)-s.theta,dist=sqrt((s.tx-s.x)^2+(s.ty-s.y)^2)}" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="s" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <relation name="p" class="ptolemy.actor.TypedIORelation">
+      <vertex name="junction" value="[70,90]" />
+    </relation>
+    <link port="path" relation="p" />
+    <link port="Segment.p" relation="p" />
+    <link port="SelectPoints.p" relation="p" />
+    <link port="TargetPosition.p" relation="p" />
+    <relation name="q" class="ptolemy.actor.TypedIORelation" />
+    <link port="pose" relation="q" />
+    <link port="Segment.q" relation="q" />
+    <relation name="s" class="ptolemy.actor.TypedIORelation" />
+    <link port="Segment.output" relation="s" />
+    <link port="Advance.s" relation="s" />
+    <relation name="next" class="ptolemy.actor.TypedIORelation" />
+    <link port="Advance.output" relation="next" />
+    <link port="SelectPoints.q" relation="next" />
+    <relation name="pts" class="ptolemy.actor.TypedIORelation" />
+    <link port="SelectPoints.output" relation="pts" />
+    <link port="Ahead.s" relation="pts" />
+    <relation name="ahead" class="ptolemy.actor.TypedIORelation" />
+    <link port="Ahead.output" relation="ahead" />
+    <link port="TargetPosition.s" relation="ahead" />
+    <relation name="target" class="ptolemy.actor.TypedIORelation" />
+    <link port="TargetPosition.output" relation="target" />
+    <link port="Error.s" relation="target" />
+    <relation name="out" class="ptolemy.actor.TypedIORelation" />
+    <link port="Error.output" relation="out" />
+    <link port="geometry" relation="out" />
+    <property name="Algorithm" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+      <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Advance segment when close to its endpoint or after passing its projection.&#10;Signed cross-track error comes from the current segment.&#10;Target is interpolated lookahead metres along the uniform polyline." />
+      <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[80,390]" />
+    </property>
+  </entity>
+  <entity name="PurePursuit" class="ptolemy.actor.lib.Expression">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[680,205]" />
+    <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="(!stopRequest &amp;&amp; startEnabled) ? max(-omegaMax,min(omegaMax,2.0*speed*sin(g.alpha)/max(g.dist,0.001))) : 0.0" />
+    <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+      <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+      <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+    </property>
+    <port name="g" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+  </entity>
+  <entity name="Velocity" class="ptolemy.actor.lib.Const">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[670,290]" />
+    <property name="value" class="ptolemy.data.expr.Parameter" value="(!stopRequest &amp;&amp; startEnabled)?speed:0.0" />
+  </entity>
+  <entity name="Kinematics" class="ptolemy.actor.lib.Expression">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[930,205]" />
+    <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{x=g.x+v*stepSize*cos(g.theta),y=g.y+v*stepSize*sin(g.theta),theta=atan2(sin(g.theta+w*stepSize),cos(g.theta+w*stepSize)),index=g.index}" />
+    <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+      <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+      <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+    </property>
+    <port name="g" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="w" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="v" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+  </entity>
+  <entity name="OutputRecord" class="ptolemy.actor.lib.Expression">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[890,365]" />
+    <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="{time=k*stepSize,x=g.x,y=g.y,theta=g.theta,segment=g.index,x_ref=g.refx,y_ref=g.refy,x_target=g.tx,y_target=g.ty,error=g.e,target_distance=g.dist,omega=w,velocity=v,lap=1.0*g.index/g.n}" />
+    <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+      <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+      <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+    </property>
+    <port name="g" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="k" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="w" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <port name="v" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+  </entity>
+  <entity name="Sample" class="ptolemy.actor.lib.Ramp">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[680,365]" />
+    <property name="init" class="ptolemy.data.expr.Parameter" value="0" />
+    <property name="step" class="ptolemy.data.expr.Parameter" value="1" />
+  </entity>
+  <entity name="CSVWriter" class="ptolemy.actor.lib.io.CSVWriter">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[1070,365]" />
+    <property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="$outputFile" />
+    <property name="confirmOverwrite" class="ptolemy.data.expr.Parameter" value="false" />
+  </entity>
+  <entity name="Recorder" class="ptolemy.actor.lib.Recorder">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[1070,470]" />
+  </entity>
+  <entity name="Plots" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[460,365]" />
+    <port name="g" class="ptolemy.actor.TypedIOPort">
+      <property name="input" />
+    </port>
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[720,440]" />
+    <entity name="Trajectory" class="ptolemy.actor.lib.gui.XYPlotter">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[520,170]" />
+      <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[800,420]" />
+      <configure>
+        <?plotml <plot><title>Reference and AGV trajectory</title><xLabel>x (m)</xLabel><yLabel>y (m)</yLabel><default connected="yes" marks="none" stems="no"/></plot>?>
+      </configure>
+    </entity>
+    <entity name="ErrorPlot" class="ptolemy.actor.lib.gui.SequencePlotter">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[520,350]" />
+      <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[800,420]" />
+      <property name="xUnit" class="ptolemy.data.expr.Parameter" value="stepSize" />
+      <configure>
+        <?plotml <plot><title>Signed segment error</title><xLabel>Time (s)</xLabel><yLabel>Error (m)</yLabel><default connected="yes" marks="none" stems="no"/></plot>?>
+      </configure>
+    </entity>
+    <entity name="RefX" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[200,90]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="g.refx" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="g" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="RefY" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[200,170]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="g.refy" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="g" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="ActualX" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[200,250]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="g.x" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="g" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="ActualY" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[200,330]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="g.y" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="g" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <entity name="CrossTrack" class="ptolemy.actor.lib.Expression">
+      <property name="_location" class="ptolemy.kernel.util.Location" value="[360,350]" />
+      <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="g.e" />
+      <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+        <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression" />
+        <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="16" />
+      </property>
+      <port name="g" class="ptolemy.actor.TypedIOPort">
+        <property name="input" />
+      </port>
+    </entity>
+    <relation name="geometry" class="ptolemy.actor.TypedIORelation">
+      <vertex name="junction" value="[80,250]" />
+    </relation>
+    <link port="g" relation="geometry" />
+    <link port="RefX.g" relation="geometry" />
+    <link port="RefY.g" relation="geometry" />
+    <link port="ActualX.g" relation="geometry" />
+    <link port="ActualY.g" relation="geometry" />
+    <link port="CrossTrack.g" relation="geometry" />
+    <relation name="refx" class="ptolemy.actor.TypedIORelation" />
+    <link port="RefX.output" relation="refx" />
+    <link port="Trajectory.inputX" relation="refx" />
+    <relation name="actualx" class="ptolemy.actor.TypedIORelation" />
+    <link port="ActualX.output" relation="actualx" />
+    <link port="Trajectory.inputX" relation="actualx" />
+    <relation name="refy" class="ptolemy.actor.TypedIORelation" />
+    <link port="RefY.output" relation="refy" />
+    <link port="Trajectory.inputY" relation="refy" />
+    <relation name="actualy" class="ptolemy.actor.TypedIORelation" />
+    <link port="ActualY.output" relation="actualy" />
+    <link port="Trajectory.inputY" relation="actualy" />
+    <relation name="error" class="ptolemy.actor.TypedIORelation" />
+    <link port="CrossTrack.output" relation="error" />
+    <link port="ErrorPlot.input" relation="error" />
+  </entity>
+  <relation name="path" class="ptolemy.actor.TypedIORelation" />
+  <link port="PathData.path" relation="path" />
+  <link port="Guidance.path" relation="path" />
+  <relation name="pose" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[330,470]" />
+  </relation>
+  <link port="PoseDelay.output" relation="pose" />
+  <link port="Guidance.pose" relation="pose" />
+  <relation name="geometry" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[400,255]" />
+  </relation>
+  <link port="Guidance.geometry" relation="geometry" />
+  <link port="Kinematics.g" relation="geometry" />
+  <link port="OutputRecord.g" relation="geometry" />
+  <link port="Plots.g" relation="geometry" />
+  <link port="PurePursuit.g" relation="geometry" />
+  <relation name="motion" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[930,470]" />
+  </relation>
+  <link port="Kinematics.output" relation="motion" />
+  <link port="PoseDelay.input" relation="motion" />
+  <relation name="command" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[800,270]" />
+  </relation>
+  <link port="PurePursuit.output" relation="command" />
+  <link port="Kinematics.w" relation="command" />
+  <link port="OutputRecord.w" relation="command" />
+  <relation name="velocity" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[800,305]" />
+  </relation>
+  <link port="Velocity.output" relation="velocity" />
+  <link port="Kinematics.v" relation="velocity" />
+  <link port="OutputRecord.v" relation="velocity" />
+  <relation name="sample" class="ptolemy.actor.TypedIORelation" />
+  <link port="Sample.output" relation="sample" />
+  <link port="OutputRecord.k" relation="sample" />
+  <relation name="record" class="ptolemy.actor.TypedIORelation">
+    <vertex name="junction" value="[1000,410]" />
+  </relation>
+  <link port="OutputRecord.output" relation="record" />
+  <link port="CSVWriter.input" relation="record" />
+  <link port="Recorder.input" relation="record" />
+  <property name="ModelNotes" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+    <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Pure pursuit: omega = 2 v sin(alpha) / distance to target&#10;Embedded path; one pose token per SDF iteration.&#10;Open PathData and Guidance to inspect details. CSV output is beside this XML." />
+    <property name="textSize" class="ptolemy.data.expr.Parameter" value="13" />
+    <property name="_location" class="ptolemy.kernel.util.Location" value="[50,620]" />
+  </property>
+</entity>

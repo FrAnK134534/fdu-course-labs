@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    # TODO: Add a container for the backend service
+    #image: lab4-api-image  
+    container_name: lab4-api
+    networks:                            
+      - lab4-db-network
+    environment:                      
+      - NODE_ENV=development
+      - PGUSER=admin
+      - PGPASSWORD=${LAB_DB_PASSWORD:?Set LAB_DB_PASSWORD}
+      - PGDATABASE=books
+      - PGHOST=lab4-db
+      - PGPORT=5432
+    ports:
+      - "5555:80"
+
+  
+  db-admin:
+    image: adminer
+    # TODO: Add a container for the adminer service
+    container_name: lab4-adminer
+    ports:                           
+      - "8080:8080"
+    networks:                            
+      - lab4-adminer-network
+
+  lab4-db:
+    image: postgres
+    # TODO: Add a container for the database service
+    container_name: lab4-db
+    environment: 
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=${LAB_DB_PASSWORD:?Set LAB_DB_PASSWORD}
+      - POSTGRES_DB=books
+    networks:                            
+      - lab4-db-network
+      - lab4-adminer-network
+    volumes:
+      - ./database/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - lab4-db-volume:/var/lib/postgresql/data
+
+
+volumes:
+  # TODO: Add a volume for the database
+  lab4-db-volume: {}
+
+networks:
+  # TODO: Add networks for the database and adminer services
+  lab4-db-network:
+    driver: bridge
+  lab4-adminer-network:
+    driver: bridge
